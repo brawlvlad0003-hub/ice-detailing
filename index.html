@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICE DETAILING — Студия детейлинга и защиты авто</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Серый интерфейс */
+            --bg-main: #F1F5F9;
+            --bg-white: #FFFFFF;
+            --bg-subtle: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-muted: #475569;
+            --grey-accent: #334155;
+            --grey-light: #E2E8F0;
+            --border: #CBD5E1;
+
+            /* Синий только для главных кнопок */
+            --btn-blue: #0284C7;
+            --btn-blue-hover: #0369A1;
+
+            --success: #059669;
+            --success-bg: #D1FAE5;
+            --shadow: 0 12px 30px -8px rgba(30, 41, 59, 0.09);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.55;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-svg {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 26px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-dark);
+        }
+
+        /* Кнопки: главная — синяя, остальные — серые */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--btn-blue);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+        }
+
+        .btn-primary:hover {
+            background: var(--btn-blue-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: var(--bg-white);
+            color: var(--text-dark);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-subtle);
+            border-color: var(--grey-accent);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 56px 0 64px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--grey-light);
+            color: var(--grey-accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 99px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span {
+            color: var(--text-muted);
+        }
+
+        .hero p {
+            font-size: 1.06rem;
+            color: var(--text-muted);
+            margin-bottom: 26px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .hero-stats strong {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .hero-stats span {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .hero-photo-wrap {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px -12px rgba(30, 41, 59, 0.22);
+            border: 1px solid var(--border);
+            background: #1E293B;
+            aspect-ratio: 16 / 10;
+        }
+
+        .hero-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            right: 14px;
+            background: rgba(30, 41, 59, 0.78);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 64px 0;
+            background: var(--bg-white);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .gallery-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #334155;
+        }
+
+        .gallery-info {
+            padding: 20px;
+        }
+
+        .gallery-info h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .gallery-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Calculator Section */
+        .calc-section {
+            padding: 72px 0 80px;
+        }
+
+        .calc-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .calc-panel {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .step-block {
+            margin-bottom: 30px;
+            padding-bottom: 26px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .step-block:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .step-badge {
+            background: var(--grey-light);
+            color: var(--grey-accent);
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .options-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .choice-card {
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--bg-white);
+            text-align: left;
+            color: var(--text-dark);
+        }
+
+        .choice-card:hover {
+            border-color: #94A3B8;
+        }
+
+        .choice-card.active {
+            border-color: var(--grey-accent);
+            background: #F1F5F9;
+        }
+
+        .choice-card strong {
+            display: block;
+            font-size: 0.96rem;
+            margin-bottom: 4px;
+        }
+
+        .choice-card span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .addons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .addon-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+            background: var(--bg-white);
+        }
+
+        .addon-item:hover {
+            border-color: #94A3B8;
+        }
+
+        .addon-item.checked {
+            border-color: var(--grey-accent);
+            background: #F1F5F9;
+        }
+
+        .addon-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .custom-check {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #94A3B8;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            color: #fff;
+            font-weight: 800;
+            transition: all 0.15s;
+        }
+
+        .addon-item.checked .custom-check {
+            background: var(--grey-accent);
+            border-color: var(--grey-accent);
+        }
+
+        .addon-price {
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+
+        .summary-card {
+            background: var(--bg-white);
+            border: 2px solid var(--grey-accent);
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 90px;
+        }
+
+        .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .discount-pill {
+            background: var(--success-bg);
+            color: var(--success);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 99px;
+            display: none;
+        }
+
+        .discount-pill.visible {
+            display: inline-block;
+        }
+
+        .summary-list {
+            list-style: none;
+            margin-bottom: 20px;
+            font-size: 0.92rem;
+        }
+
+        .summary-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        .summary-list li strong {
+            color: var(--text-dark);
+        }
+
+        .total-box {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .total-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-right: 8px;
+        }
+
+        .time-estimate {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 41, 59, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-white);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 460px;
+            width: 100%;
+            position: relative;
+            border: 1px solid var(--border);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .calc-preview-box {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.86rem;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.98rem;
+            outline: none;
+            background: var(--bg-white);
+            color: var(--text-dark);
+        }
+
+        .form-control:focus {
+            border-color: var(--grey-accent);
+        }
+
+        footer {
+            padding: 28px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg-white);
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid, .gallery-grid, .calc-layout {
+                grid-template-columns: 1fr;
+            }
+            .options-grid-3, .addons-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.05rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .summary-card {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="40" height="40" rx="11" fill="#1E293B"/>
+                    <path d="M20 7L31 13.5V26.5L20 33L9 26.5V13.5L20 7Z" stroke="#94A3B8" stroke-width="2"/>
+                    <path d="M20 11L27 20L20 29L13 20L20 11Z" fill="#E2E8F0"/>
+                    <path d="M20 11V29M13 20H27" stroke="#1E293B" stroke-width="1.8"/>
+                </svg>
+                ICE DETAILING
+            </a>
+            <ul class="nav-links">
+                <li><a href="#studio">Наша студия</a></li>
+                <li><a href="#calculator">Калькулятор цены</a></li>
+            </ul>
+            <button class="btn btn-primary" onclick="openBookingModal()">Записаться</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="tag">Студия детейлинга • Гарантия до 3 лет</span>
+                <h1>Детейлинг и защита кузова <span>в стальном стандарте</span></h1>
+                <p>Восстановительная полировка, керамика, бронеплёнка и глубокая химчистка в чистых боксах с проявочным светом.</p>
+                <div class="hero-actions">
+                    <a href="#calculator" class="btn btn-primary">Рассчитать стоимость</a>
+                    <a href="#studio" class="btn btn-outline">Посмотреть студию</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <strong>3 года</strong>
+                        <span>Гарантия на покрытия</span>
+                    </div>
+                    <div>
+                        <strong>10%</strong>
+                        <span>Скидка за комплекс</span>
+                    </div>
+                    <div>
+                        <strong>100%</strong>
+                        <span>Фиксация цены</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-photo-wrap">
+                <img src="img/hero_car.jpg" alt="Автомобиль после детейлинга в студии ICE DETAILING">
+                <div class="photo-caption">
+                    <span>Керамика 2 слоя + полировка</span>
+                    <strong style="color: #E2E8F0;">ICE DETAILING</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="studio">
+        <div class="container">
+            <div class="section-header">
+                <h2>Внутри студии ICE DETAILING</h2>
+                <p>Продуманное пространство с ярким светом для контроля каждого элемента кузова и салона.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <img class="gallery-img" src="img/studio_box.jpg" alt="Общий вид бокса ICE DETAILING">
+                    <div class="gallery-info">
+                        <h3>Чистые боксы</h3>
+                        <p>Комфортные условия работы без пыли для точного нанесения защитных составов и плёнки.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img class="gallery-img" src="img/process_polish.jpg" alt="Процесс полировки крыла автомобиля">
+                    <div class="gallery-info">
+                        <h3>Ювелирная полировка</h3>
+                        <p>Убираем мелкие царапины и следы бывших моек, возвращая лаку глубокий блеск.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img class="gallery-img" src="img/hero_car.jpg" alt="Готовый результат после защиты кузова">
+                    <div class="gallery-info">
+                        <h3>Выдача автомобиля</h3>
+                        <p>Финальная проверка каждого участка под студийным светом перед выдачей владельцу.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="calc-section" id="calculator">
+        <div class="container">
+            <div class="section-header">
+                <h2>Калькулятор стоимости услуг</h2>
+                <p>Соберите нужный комплекс под класс вашего автомобиля. При выборе от 2 доп. опций автоматически сработает скидка 10%.</p>
+            </div>
+
+            <div class="calc-layout">
+                <div class="calc-panel">
+                    <div class="step-block">
+                        <div class="step-title">
+                            <span class="step-badge">1</span>
+                            Выберите класс автомобиля
+                        </div>
+                        <div class="options-grid-3" id="carClassGroup">
+                            <button type="button" class="choice-card active" data-name="Седан / Хэтчбек" data-mult="1" onclick="selectCarClass(this)">
+                                <strong>Седан / Хэтчбек</strong>
+                                <span>Стандартный тариф (×1.0)</span>
+                            </button>
+                            <button type="button" class="choice-card" data-name="Кроссовер" data-mult="1.2" onclick="selectCarClass(this)">
+                                <strong>Кроссовер</strong>
+                                <span>Средний класс (×1.2)</span>
+                            </button>
+                            <button type="button" class="choice-card" data-name="Внедорожник / Минивэн" data-mult="1.4" onclick="selectCarClass(this)">
+                                <strong>Внедорожник</strong>
+                                <span>Крупный кузов (×1.4)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="step-block">
+                        <div class="step-title">
+                            <span class="step-badge">2</span>
+                            Основная услуга
+                        </div>
+                        <div class="options-grid-3" id="mainServiceGroup">
+                            <button type="button" class="choice-card active" data-name="Детейлинг-химчистка" data-price="14000" data-hours="8" onclick="selectMainService(this)">
+                                <strong>Химчистка салона</strong>
+                                <span>от 14 000 ₽ • ~8 часов</span>
+                            </button>
+                            <button type="button" class="choice-card" data-name="Восстановительная полировка" data-price="18000" data-hours="12" onclick="selectMainService(this)">
+                                <strong>Полировка кузова</strong>
+                                <span>от 18 000 ₽ • ~12 часов</span>
+                            </button>
+                            <button type="button" class="choice-card" data-name="Бронеплёнка (зоны риска)" data-price="45000" data-hours="16" onclick="selectMainService(this)">
+                                <strong>Оклейка плёнкой</strong>
+                                <span>от 45 000 ₽ • ~16 часов</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="step-block">
+                        <div class="step-title">
+                            <span class="step-badge">3</span>
+                            Дополнительные опции <span style="font-size: 0.82rem; font-weight: 500; color: var(--success); margin-left: 6px;">(от 2 опций — скидка 10%!)</span>
+                        </div>
+                        <div class="addons-grid">
+                            <div class="addon-item" data-name="Керамика кузова (2 слоя)" data-price="12000" data-hours="4" onclick="toggleAddon(this)">
+                                <div class="addon-left">
+                                    <div class="custom-check">✓</div>
+                                    <span>Керамика 2 слоя</span>
+                                </div>
+                                <span class="addon-price">+12 000 ₽</span>
+                            </div>
+
+                            <div class="addon-item" data-name="Антидождь на все стёкла" data-price="3500" data-hours="1" onclick="toggleAddon(this)">
+                                <div class="addon-left">
+                                    <div class="custom-check">✓</div>
+                                    <span>Антидождь стёкол</span>
+                                </div>
+                                <span class="addon-price">+3 500 ₽</span>
+                            </div>
+
+                            <div class="addon-item" data-name="Бронирование фар" data-price="5000" data-hours="2" onclick="toggleAddon(this)">
+                                <div class="addon-left">
+                                    <div class="custom-check">✓</div>
+                                    <span>Защита фар плёнкой</span>
+                                </div>
+                                <span class="addon-price">+5 000 ₽</span>
+                            </div>
+
+                            <div class="addon-item" data-name="Озонация и удаление запахов" data-price="2500" data-hours="1" onclick="toggleAddon(this)">
+                                <div class="addon-left">
+                                    <div class="custom-check">✓</div>
+                                    <span>Озонация салона</span>
+                                </div>
+                                <span class="addon-price">+2 500 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <strong style="font-size: 1.15rem;">Ваш расчёт</strong>
+                        <span class="discount-pill" id="discountBadge">Скидка 10% активна</span>
+                    </div>
+
+                    <ul class="summary-list" id="summaryList"></ul>
+
+                    <div class="total-box">
+                        <div class="total-row">
+                            <span style="font-weight: 600;">Итого:</span>
+                            <div>
+                                <span class="old-price" id="oldPriceDisplay"></span>
+                                <span class="total-price" id="totalPriceDisplay">14 000 ₽</span>
+                            </div>
+                        </div>
+                        <div class="time-estimate" id="timeEstimate">Ориентировочное время работы: ~8 ч.</div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%;" onclick="openBookingModal()">Зафиксировать цену и записаться</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            © 2026 ICE DETAILING • Студия детейлинга и защиты автомобилей
+        </div>
+    </footer>
+
+    <div class="modal-backdrop" id="bookingModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <span class="tag">Заявка с расчётом</span>
+            <h3 style="font-size: 1.4rem; margin-bottom: 10px;">Запись в студию</h3>
+            <div class="calc-preview-box" id="modalCalcSummary"></div>
+            <form onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" class="form-control" id="clientName" placeholder="Например, Дмитрий" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон или Telegram</label>
+                    <input type="text" class="form-control" id="clientPhone" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить расчёт мастеру</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let state = {
+            carClass: 'Седан / Хэтчбек',
+            multiplier: 1,
+            mainService: 'Детейлинг-химчистка',
+            mainBasePrice: 14000,
+            mainHours: 8,
+            addons: []
+        };
+
+        function formatRub(num) {
+            return Math.round(num).toLocaleString('ru-RU') + ' ₽';
+        }
+
+        function selectCarClass(el) {
+            document.querySelectorAll('#carClassGroup .choice-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            state.carClass = el.dataset.name;
+            state.multiplier = parseFloat(el.dataset.mult);
+            recalculate();
+        }
+
+        function selectMainService(el) {
+            document.querySelectorAll('#mainServiceGroup .choice-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            state.mainService = el.dataset.name;
+            state.mainBasePrice = parseInt(el.dataset.price);
+            state.mainHours = parseInt(el.dataset.hours);
+            recalculate();
+        }
+
+        function toggleAddon(el) {
+            el.classList.toggle('checked');
+            const name = el.dataset.name;
+            const price = parseInt(el.dataset.price);
+            const hours = parseInt(el.dataset.hours);
+
+            if (el.classList.contains('checked')) {
+                state.addons.push({ name, price, hours });
+            } else {
+                state.addons = state.addons.filter(item => item.name !== name);
+            }
+            recalculate();
+        }
+
+        function recalculate() {
+            const listEl = document.getElementById('summaryList');
+            const mainPrice = state.mainBasePrice * state.multiplier;
+            let rawTotal = mainPrice;
+            let totalHours = state.mainHours;
+
+            let html = `
+                <li><span>Автомобиль:</span> <strong>${state.carClass}</strong></li>
+                <li><span>${state.mainService}:</span> <strong>${formatRub(mainPrice)}</strong></li>
+            `;
+
+            state.addons.forEach(addon => {
+                const addonPrice = addon.price * state.multiplier;
+                rawTotal += addonPrice;
+                totalHours += addon.hours;
+                html += `<li><span>+ ${addon.name}:</span> <strong>${formatRub(addonPrice)}</strong></li>`;
+            });
+
+            listEl.innerHTML = html;
+
+            const hasDiscount = state.addons.length >= 2;
+            const discountBadge = document.getElementById('discountBadge');
+            const oldPriceEl = document.getElementById('oldPriceDisplay');
+            const totalPriceEl = document.getElementById('totalPriceDisplay');
+
+            if (hasDiscount) {
+                const finalTotal = rawTotal * 0.9;
+                discountBadge.classList.add('visible');
+                oldPriceEl.textContent = formatRub(rawTotal);
+                totalPriceEl.textContent = formatRub(finalTotal);
+                state.finalSummaryText = `${state.carClass} | ${state.mainService} + ${state.addons.length} доп. опции | Итого со скидкой 10%: ${formatRub(finalTotal)}`;
+            } else {
+                discountBadge.classList.remove('visible');
+                oldPriceEl.textContent = '';
+                totalPriceEl.textContent = formatRub(rawTotal);
+                state.finalSummaryText = `${state.carClass} | ${state.mainService} + ${state.addons.length} доп. опций | Итого: ${formatRub(rawTotal)}`;
+            }
+
+            document.getElementById('timeEstimate').textContent = `Ориентировочное время работы: ~${totalHours} ч.`;
+        }
+
+        function openBookingModal() {
+            document.getElementById('modalCalcSummary').textContent = state.finalSummaryText;
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            alert(`Заявка отправлена!\nКлиент: ${name} (${phone})\nРасчёт: ${state.finalSummaryText}`);
+            e.target.reset();
+            closeModal();
+        }
+
+        recalculate();
+    </script>
+</body>
+</html>
